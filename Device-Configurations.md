@@ -1,7 +1,7 @@
 ## Overview
 Device configurations provide a standard API for defining how a device will be displayed in SmartThings app. A device configuration only contains the user configurable options for the presentation of a device
 
-A device presentation is generated based on a device configuration. It is expanded into a more detailed form that provides everything the client will need to render the device in the various views of the UI. 
+A `**device presentation**` is generated based on a device configuration. It is expanded into a more detailed form that provides everything the client will need to render the device in the various views of the UI. 
 
 Device configurations exist to allow device integrators to override the default view behavior laid out in the capability presentations for the device's capabilities.
 
