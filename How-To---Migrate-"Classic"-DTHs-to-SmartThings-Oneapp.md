@@ -7,17 +7,17 @@ In order to follow along with the example set forth in this guide, you will want
 
 You can get the CLI here: https://github.com/SmartThingsCommunity/smartthings-cli
 
-It is also recommended that you famliarize yourself with the concepts:
-* Custom Capabilities 
-* Capability Presentations
-* Device Configurations
+It is also recommended that you familiarize yourself with the concepts:
+* Custom [[Capabilities]]
+* [[Capability Presentations]]
+* [[Device Configurations]]
 
 *TODO: link to the developer docs for these (capabilities.md, deviceConfig.md)
 
 ## Walkthrough
 We are going to walk through a simple example of updating our Device Type Handler (DTH) so that devices installed with the DTH will be easily controlled and displayed in the SmartThings app. The flow will go as follows:
 
-* Convert custom commands and attributes in our DTH to custom capabillities.
+* Convert custom commands and attributes in our DTH to custom capabilities.
 * Create custom capabilities through the SmartThings CLI
 * Create a capability presentation through the SmartThings CLI for each new capability.
 * Update your DTH to use your new custom capabilities
@@ -37,7 +37,7 @@ For our case, we will create a single custom capability called "Completion Perce
 This capability will have one `number` type attribute called percentageComplete with a minimum of 0 and a max of 100, and a setter command, which is offered by the CLI during attribute creation.
 
 ### Creating Custom Capabilities
-Using the CLI, we can create our new capabilties.
+Using the CLI, we can create our new capabilities.
 
 `$ smartthings capabilities:create`
 
@@ -120,7 +120,7 @@ Once we have completed the creation of our capability presentation YAML file, we
 ### Updating DTH to use Custom Capabilities
 Now that we have created our capability presentation, we are ready to make the first modification to our DTH. Log in to the graph IDE.
 
-* Log into graph IDE in the apropriate shard where your DTH is stored. This would be the same place that you set up your original integration. (*example: https://graph-na04-useast2.api.smartthings.com/*) [^1]
+* Log into graph IDE in the appropriate shard where your DTH is stored. This would be the same place that you set up your original integration. (*example: https://graph-na04-useast2.api.smartthings.com/*) [^1]
 
 * Browse to `My Device Handlers` on the top navigation bar.
 
@@ -139,7 +139,7 @@ See the code samples included with this tutorial to see the before and after DTH
 ### Generate / Post Device Configuration
 Now that you have updated your DTH code with your custom capabilities, we want to create the configuration that will define how the entire device is displayed.
 
-We have provided an endpoint that can generate a basic device configuration for you that will ensure that all of your capabilities show up in each of 3 main views (dashboard, automation, detail view). Most of the device configuration's purpose other than an abillity to show or hide capabilities from particular views is to override display defaults from the capability presentations it composes.
+We have provided an endpoint that can generate a basic device configuration for you that will ensure that all of your capabilities show up in each of 3 main views (dashboard, automation, detail view). Most of the device configuration's purpose other than an ability to show or hide capabilities from particular views is to override display defaults from the capability presentations it composes.
 
 The CLI will make this call for generation of the device config, and here is what the API returned:
 
@@ -237,7 +237,7 @@ automation:
 ```
 If for instance you did not want to display the state that we configured for the dashboard view for our new capability, `connectvirtual42931.completionPercentage`, we could omit its entry from the dashboard section of the device config.
 
-Once you are happy with your device configuraton, you may use the CLI to post the YAML file to the API.
+Once you are happy with your device configuration, you may use the CLI to post the YAML file to the API.
 
 ***Note*** make sure that you keep the `MNMN` and the `VID` fields from your device config handy, because we will need to update your DTH to use these fields 
 
