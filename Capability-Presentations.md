@@ -2,8 +2,7 @@
 A capability presentation defines how a capability is rendered in the SmartThings app. 
 
 This guide describes the different areas of the app's UI and how they are expressed in the JSON schema. 
-
-TODO: Doc folks, please link to API doc (swagger) for capability presentations
+Learn more about the APIs under the [`capabilities`](https://smartthings.developer.samsung.com/docs/api-ref/st-api.html) section.
 
 ## Creating a Capability Presentation
 Capability presentations are created by using an existing capability ID and version. The presentation describes how the capability will look in the app, what actions and states are shown, as well as how conditions and actions are expressed in an automation.
