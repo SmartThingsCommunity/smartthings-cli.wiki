@@ -30,13 +30,13 @@ Simialar to Device Configuration states, actions here are meant as overrides to 
 #### Conditions  
 Conditions define states that will trigger automations to fire. These can be defined within capability presentations, but overriden here if a device wishes to deviate from that definition in some way.
 
-For more description of the underlying abstractions see: [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations)
+For more description of the underlying abstractions see: [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations#conditions)
 
 
 ## Creating a Device Configuration
 Most of the device configuration is optional. However, if you wish your device's capabilities to display in the SmartThings app, it will be necessary to include a reference to them within the corresponding view in the device config. When referencing a capability from a device configuration, if no `values` are supplied, the defaults defined in the capability presentation will be used.
 
-For this reason, all Capabilities included in the device configuration must have capabilitiy presentations defined. 
+For this reason, all Capabilities included in the device configuration must have capability presentations defined. 
 
 See more in [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations)
 
@@ -168,7 +168,7 @@ Note: In our automation section we have included both the "on" and "off" values 
 
 In our automation conditions, we will only display the switch if the value is "off", due to the `visible condition` that we have defined. This is to say, that when setting up an automation condition, we can limit whether or not this capability shows up in the `conditions` or `actions` section of the automation based on the state described in the `visible condition`
 
-For a description of how these automation views are constructed for a capability presentation, please see: [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations)
+For a description of how these automation views are constructed for a capability presentation, please see: [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations#automation)
 
 ```json
 "automation": {
