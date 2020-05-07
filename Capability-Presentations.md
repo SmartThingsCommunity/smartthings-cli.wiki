@@ -1,5 +1,3 @@
-# Capability Presentations
-
 ## Overview
 A capability presentation defines how a capability is rendered in the SmartThings app. 
 
