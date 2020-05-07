@@ -22,7 +22,7 @@ The automation section describes how the process for setting up an automation fo
 ### Terms
 
 #### States  
-Within the context of device configurations, states are used for overriding the formatted state strings as defined in the [capability presentation](Capability Presentations).  This allows devices to have state strings that are relevant to their particular device integration.
+Within the context of device configurations, states are used for overriding the formatted state strings as defined in the [capability presentation](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations).  This allows devices to have state strings that are relevant to their particular device integration.
 
 #### Actions
 Simialar to Device Configuration states, actions here are meant as overrides to the underlying capability presentation values that the device is referencing. See: 
@@ -30,7 +30,7 @@ Simialar to Device Configuration states, actions here are meant as overrides to 
 #### Conditions  
 Conditions define states that will trigger automations to fire. These can be defined within capability presentations, but overriden here if a device wishes to deviate from that definition in some way.
 
-For more description of the underlying abstractions see: [Capability Presentations](Capability Presentations)
+For more description of the underlying abstractions see: [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations)
 
 
 ## Creating a Device Configuration
@@ -38,7 +38,7 @@ Most of the device configuration is optional. However, if you wish your device's
 
 For this reason, all Capabilities included in the device configuration must have capabilitiy presentations defined. 
 
-See more in [Capability Presentations](Capability Presentations)
+See more in [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations)
 
 Here we will go through create a device configuration for a custom dimmer switch which supports on/off (switch capability), as well as dimmer settings (switchLevel capability)
 
@@ -168,7 +168,7 @@ Note: In our automation section we have included both the "on" and "off" values 
 
 In our automation conditions, we will only display the switch if the value is "off", due to the `visible condition` that we have defined. This is to say, that when setting up an automation condition, we can limit whether or not this capability shows up in the `conditions` or `actions` section of the automation based on the state described in the `visible condition`
 
-For a description of how these automation views are constructed for a capability presentation, please see: Capability Presentations](Capability Presentations)
+For a description of how these automation views are constructed for a capability presentation, please see: [Capability Presentations](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Capability-Presentations)
 
 ```json
 "automation": {
