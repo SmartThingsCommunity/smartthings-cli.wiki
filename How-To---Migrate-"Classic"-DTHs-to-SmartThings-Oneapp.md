@@ -8,7 +8,7 @@ In order to follow along with the example set forth in this guide, you will want
 You can get the CLI here: https://github.com/SmartThingsCommunity/smartthings-cli
 
 It is also recommended that you familiarize yourself with the concepts:
-* [[Custom Capabilities|Capabilities]]
+* [[Custom Capabilities|Capabilities#custom-capabilities]]
 * [[Capability Presentations]]
 * [[Device Configurations]]
 
