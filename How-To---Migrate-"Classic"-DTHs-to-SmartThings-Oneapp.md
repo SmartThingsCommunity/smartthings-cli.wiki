@@ -43,7 +43,6 @@ Now the CLI will ask you a series of questions about your new capability.
 When choosing a capability name, as we stated above, we have chosen "Completion Percentage". When this is specified as the name, the ID will become `<your namespace>.completionPercentage`. Your namespace will be automatically generated based on your user credential, so do not worry about needing to specify a namespace.
 
 Here is what the CLI interaction looks like creating the custom capability.
-create-capability.jpg
 
 ### Creating Capabilities Presentations
 
