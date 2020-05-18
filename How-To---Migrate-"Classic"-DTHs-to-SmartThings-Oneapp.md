@@ -12,8 +12,6 @@ It is also recommended that you familiarize yourself with the concepts:
 * [[Capability Presentations]]
 * [[Device Configurations]]
 
-*TODO: link to the developer docs for these (capabilities.md, deviceConfig.md)
-
 ## Walkthrough
 We are going to walk through a simple example of updating our Device Type Handler (DTH) so that devices installed with the DTH will be easily controlled and displayed in the SmartThings app. The flow will go as follows:
 
