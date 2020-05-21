@@ -28,11 +28,11 @@ We are going to walk through a simple example of updating our Device Type Handle
 When looking at your DTH, you should design your custom capabilities around encapsulating functionality and related data into logical units. In many cases, this will flow from the way your DTH makes use of custom commands and attributes.
 
 #### Example: Gentle Wake Up Controller
-Taking a look at the example DTH file <##TODO LINK HERE>, we can see that this has one custom command and one custom attribute. In this case, our custom command is a simple setter, which is fortunate, because the CLI can generate setter commands for you.
+Taking a look at the example DTH file [gentle-wake-up-controller.groovy](https://github.com/SmartThingsCommunity/SmartThingsPublic/blob/master/devicetypes/smartthings/gentle-wake-up-controller.src/gentle-wake-up-controller.groovy), we can see that this has one custom command and one custom attribute. In this case, our custom command is a simple setter, which is fortunate, because the CLI can generate setter commands for you.
 
-For our case, we will create a single custom capability called "Completion Percentage".
+For our case, we will create a single custom capability called "Completion Percent".
 
-This capability will have one `number` type attribute called percentageComplete with a minimum of 0 and a max of 100, and a setter command, which is offered by the CLI during attribute creation.
+This capability will have one `number` type attribute called percentComplete with a minimum of 0 and a max of 100, and a setter command, which is offered by the CLI during attribute creation.
 
 ### Creating Custom Capabilities
 Using the CLI, we can create our new capabilities.
@@ -40,7 +40,7 @@ Using the CLI, we can create our new capabilities.
 `$ smartthings capabilities:create`
 
 Now the CLI will ask you a series of questions about your new capability. 
-When choosing a capability name, as we stated above, we have chosen "Completion Percentage". When this is specified as the name, the ID will become `<your namespace>.completionPercentage`. Your namespace will be automatically generated based on your user credential, so do not worry about needing to specify a namespace.
+When choosing a capability name, as we stated above, we have chosen "Completion Percent". When this is specified as the name, the ID will become `<your namespace>.completionPercent`. Your namespace will be automatically generated based on your user credential, so do not worry about needing to specify a namespace.
 
 Here is what the CLI interaction looks like creating the custom capability.
 
@@ -52,47 +52,47 @@ Here is the payload for the capability presentation we are going to build for ou
 ```yaml
 dashboard:
   states:
-  - label: percent complete {{percentageComplete.value}}
+  - label: percent complete {{percentComplete.value}}
 detailView:
 - label: Completion Status
   displayType: status
   status:
     state:
-      label: "{{percentageComplete.value}}"
+      label: "{{percentComplete.value}}"
       alternatives:
       - key: '0'
         value: Not Started
       - key: '100'
         value: Complete
-- label: Completion Percentage
+- label: Completion Percent
   displayType: slider
   slider:
     range:
     - 0
     - 100
     step: 0.5
-    command: setPercentageComplete
-    attribute: percentageComplete
+    command: setPercentComplete
+    attribute: percentComplete
 automation:
   conditions:
-  - label: Completion Percentage
+  - label: Completion Percent
     displayType: slider
     slider:
       range:
       - 0
       - 100
       step: 0.5
-      attribute: percentageComplete
+      attribute: percentComplete
   actions:
-  - label: Completion Percentage
+  - label: Completion Percent
     displayType: slider
     slider:
       range:
       - 0
       - 100
       step: 0.5
-      command: setPercentageComplete
-id: connectvirtual42931.completionPercentage
+      command: setPercentComplete
+id: connectvirtual42931.completionPercent
 version: 1
 ```
 The payload here is relatively complex, so I'm not going to go over every individual field. For that documentation:
@@ -102,10 +102,10 @@ The payload here is relatively complex, so I'm not going to go over every indivi
 We will however go over a few of the design decisions that were made.
 
 #### Example Capability Presentation: Dashboard View
-In the dashboard view, we are simply going to place a formatted string that gives the status of the capability. We are not going to offer control for this particular capability from the dashboard, because the slider widget does not fit nicely on the dashboard card, and I don't want to design another input type for the percentage complete attribute, because that may be confusing for users.
+In the dashboard view, we are simply going to place a formatted string that gives the status of the capability. We are not going to offer control for this particular capability from the dashboard, because the slider widget does not fit nicely on the dashboard card, and I don't want to design another input type for the percent complete attribute, because that may be confusing for users.
 
 #### Example Capability Presentation: Detail View
-In our detail view, we have 2 widgets. One will display the status of the capability, and one will be a slider control for the capability. Note that the slider has a min of 0 and a max of 100 to be consistent with the semantic "percentage" nature of the percentageComplete attribute.
+In our detail view, we have 2 widgets. One will display the status of the capability, and one will be a slider control for the capability. Note that the slider has a min of 0 and a max of 100 to be consistent with the semantic "percent" nature of the percentComplete attribute.
 
 #### Example Capability Presentation: Automation View
 In our automation section, we are going to present a `slider` display type for both `conditions` and `actions`. The main difference between conditions and actions here is that our condition does not include the `command` field. Think of a condition as a state that will trigger the `action`, which corresponds to a `command` on the platform. 
@@ -127,7 +127,7 @@ Now that we have created our capability presentation, we are ready to make the f
 
 * Save and publish your DTH
 
-***Note*** Make sure to grab the ID of your DTH, as it will be necessary for the next step. While you are viewing your DTH, the UUID in the URL bar will be your DTH ID. This will be necessary for the next step.
+***Note*** Make sure to grab the Id of your DTH, as it will be necessary for the next step. While you are viewing your DTH, the UUID in the URL bar will be your DTH Id. This will be necessary for the next step.
 
 See the code samples included with this tutorial to see the before and after DTHs for an example.
 
@@ -161,7 +161,7 @@ dashboard:
     values: []
     visibleCondition: 
   - component: main
-    capability: connectvirtual42931.completionPercentage
+    capability: connectvirtual42931.completionPercent
     version: 1
     values: []
     visibleCondition: 
@@ -177,7 +177,7 @@ dashboard:
     values: []
     visibleCondition: 
   - component: main
-    capability: connectvirtual42931.completionPercentage
+    capability: connectvirtual42931.completionPercent
     version: 1
     values: []
     visibleCondition: 
@@ -193,7 +193,7 @@ detailView:
   values: []
   visibleCondition: 
 - component: main
-  capability: connectvirtual42931.completionPercentage
+  capability: connectvirtual42931.completionPercent
   version: 1
   values: []
   visibleCondition: 
@@ -210,7 +210,7 @@ automation:
     values: []
     visibleCondition: 
   - component: main
-    capability: connectvirtual42931.completionPercentage
+    capability: connectvirtual42931.completionPercent
     version: 1
     values: []
     visibleCondition: 
@@ -226,13 +226,13 @@ automation:
     values: []
     visibleCondition: 
   - component: main
-    capability: connectvirtual42931.completionPercentage
+    capability: connectvirtual42931.completionPercent
     version: 1
     values: []
     visibleCondition: 
 
 ```
-If for instance you did not want to display the state that we configured for the dashboard view for our new capability, `connectvirtual42931.completionPercentage`, we could omit its entry from the dashboard section of the device config.
+If for instance you did not want to display the state that we configured for the dashboard view for our new capability, `connectvirtual42931.completionPercent`, we could omit its entry from the dashboard section of the device config.
 
 Once you are happy with your device configuration, you may use the CLI to post the YAML file to the API.
 
