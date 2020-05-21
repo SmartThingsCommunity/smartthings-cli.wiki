@@ -35,7 +35,7 @@ For our case, we will create a single custom capability called "Completion Perce
 This capability will have one `number` type attribute called percentComplete with a minimum of 0 and a max of 100, and a setter command, which is offered by the CLI during attribute creation.
 
 ### Creating Custom Capabilities
-Using the CLI, we can create our new capabilities.
+Using the CLI, we can [create](https://github.com/SmartThingsCommunity/smartthings-cli/blob/master/packages/cli/README.md#smartthings-capabilitiescreate) our new capabilities.
 
 `$ smartthings capabilities:create`
 
