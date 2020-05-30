@@ -123,7 +123,7 @@ Now that we have created our capability presentation, we are ready to make the f
 
 * Edit the appropriate device type handler's code.
 
-* Remove custom commands and attributes which were encapsulated in your custom capability. Update direct references to your custom attributes and instead reference them through `\{capabilityId\}.\{attributeName\}`. 
+* Remove custom commands and attributes which were encapsulated in your custom capability. Update direct references to your custom attributes and instead reference them through `{capabilityId}.{attributeName}`. 
 
 * Save and publish your DTH
 
