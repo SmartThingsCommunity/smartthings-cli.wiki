@@ -5,7 +5,7 @@ As SmartThings moves towards "Classic" app sunset, we want to provide tooling to
 
 In order to follow along with the example set forth in this guide, you will want to have the CLI set up, so make sure that you take this step first.
 
-You can get the CLI here: https://github.com/SmartThingsCommunity/smartthings-cli
+You can download the CLI here from the [releases tab](https://github.com/SmartThingsCommunity/smartthings-cli/releases) and read more about it in the [README](https://github.com/SmartThingsCommunity/smartthings-cli/blob/master/packages/cli/README.md).
 
 It is also recommended that you familiarize yourself with the concepts:
 * [[Custom Capabilities|Capabilities#custom-capabilities]]
