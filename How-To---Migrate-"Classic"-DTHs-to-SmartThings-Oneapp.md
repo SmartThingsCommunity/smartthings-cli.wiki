@@ -114,7 +114,7 @@ In our automation section, we are going to present a `slider` display type for b
 
 Once we have completed the creation of our capability presentation YAML file, we will use the CLI to post this presentation to the appropriate API.
 
-*TODO: LINK TO API*
+*TODO: Link to API doc Once public*
 
 ### Updating DTH to use Custom Capabilities
 Now that we have created our capability presentation, we are ready to make the first modification to our DTH. Log in to the graph IDE.
@@ -236,6 +236,29 @@ automation:
 ```
 If for instance you did not want to display the state that we configured for the dashboard view for our new capability, `connectvirtual42931.completionPercent`, we could omit its entry from the dashboard section of the device config.
 
+Since the dashboard view has limited space, it is wise to choose a single capability to control with an `action` from this view. In this case, we might remove the other capabilities from our `dashboard actions`, leaving:
+
+```yaml
+dashboard:
+  states:
+  - component: main
+    capability: switch
+    version: 1
+    values: []
+    visibleCondition: 
+  - component: main
+    capability: connectvirtual42931.completionPercent
+    version: 1
+    values: []
+    visibleCondition: 
+  actions:
+  - component: main
+    capability: connectvirtual42931.completionPercent
+    version: 1
+    values: []
+    visibleCondition: 
+```
+ 
 Once you are happy with your device configuration, you may use the CLI to post the YAML file to the API.
 
 ***Note*** make sure that you keep the `MNMN` and the `VID` fields from your device config handy, because we will need to update your DTH to use these fields 
