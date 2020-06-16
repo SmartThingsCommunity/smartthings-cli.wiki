@@ -1,7 +1,7 @@
 # DTH Migration For Custom Capabilities 
 
 ## Overview
-As SmartThings moves towards "Classic" app sunset, we want to provide tooling to allow developers to get their device integrations working in the SmartThings app. This will require integrators to move off of custom commands and attributes to custom capabilities.
+As SmartThings continues transitioning into a new RESTful model, we are providing tooling for developers to migrate device integrations to to the SmartThings app. This will allow developers to upgrade from custom commands and attributes to the new custom capabilities model.
 
 In order to follow along with the example set forth in this guide, you will want to have the CLI set up, so make sure that you take this step first.
 
