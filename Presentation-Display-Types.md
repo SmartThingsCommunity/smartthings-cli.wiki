@@ -6,15 +6,12 @@ The payload examples shown are valid; however, they are abbreviated to show the 
 ## Dashboard
 
 ### pushButton
-The `pushButton` display type will render a capability as a button on the dashboard. A command for the capability is required on a `pushButton`. It may also be defined with a label and unit to describe the button's state. 
+The `pushButton` display type will render a capability as a button on the dashboard and detail view. A command for the capability is required on a `pushButton`. It may also have an argument.
 
 ```json
 "pushButton": {
-    "command": "activate",
-    "state": {
-        "label": "Activate",
-        "unit": "",
-    }
+    "command": "setButton",
+    "argurment": "push"
 }
 ```
 
@@ -24,12 +21,12 @@ There are multiple display options for switches. The display types available are
 ```json
 "toggleSwitch": {
     "command": {
-        "name": "EZSwitch",
+        "name": "setSwitch",
         "on": "on",
         "off": "off"
     },
     "state": {
-        "attribute": "EZSwitch",
+        "value": "switch.value",
         "on": "on",
         "off": "off",
         "label": "My Switch",
@@ -43,15 +40,15 @@ The options for rendering play status are `playStop` and `playPause`. Both have 
 ```json
 "playPause": {
     "command": {
-        "name": "play",
-        "play": "play",
-        "pause": "pause"
-}   ,
+        "name": "setPlaybackStatus",
+        "play": "playing",
+        "pause": "paused"
+    },
     "state": {
-        "attribute": "play",
-        "play": "play",
-        "pause": "pause",
-        "label": "Music player",
+        "value": "playbackStatus",
+        "play": "playing",
+        "pause": "paused",
+        "label": "Music player is {{playbackStatus.value}}",
     }
 }
 ```
@@ -69,18 +66,18 @@ See [Dashboard Switches](#switches).
 See [Dashboard Play Status](#Play-Status).
 
 ### Slider
-A `slider` can be used to select a range of integer values. It can be useful for describing a temperature or volume.
+A `slider` can be used to select a range of numeric values. It can be useful for describing a temperature or volume.
 
 ```json
 "slider": {
+    "command": "cool",
+    "value": "temperature.value",
+    "unit": "temperature.unit",
     "range": [
         0,
         100
     ],
-    "step": 1,
-    "unit": "F",
-    "command": "cool",
-    "attribute": "temperature"
+    "step": 1    
 }
 ```
 
@@ -90,38 +87,37 @@ A list can be used to display and select a number of options available for a cap
 ```json
 "list": {
     "command": {
-    "name": "thermostatMode",
-    "alternatives": [
-        {
-            "key": "heat",
-            "value": "heat"
-        },
-        {
-            "key": "cool",
-            "value": "cool"
-        },
-        {
-            "key": "fan",
-            "value": "fan"
-        }
-    ],
-    "supportedValues": "supportedThermostatModes"
-    },
-    "state": {
-        "label": "Thermostat Mode",
-        "unit": "F",
+        "name": "thermostatMode",
         "alternatives": [
             {
                 "key": "heat",
-                "value": "heat"
+                "value": "Heat mode"
             },
             {
                 "key": "cool",
-                "value": "cool"
+                "value": "Cool mode"
             },
             {
                 "key": "fan",
-                "value": "fan"
+                "value": "Fan mode"
+            }
+        ],
+        "supportedValues": "supportedThermostatModes.value"
+    },
+    "state": {
+        "value": "thermostatMode.value",
+        "alternatives": [
+            {
+                "key": "heat",
+                "value": "Heat mode"
+            },
+            {
+                "key": "cool",
+                "value": "Cool mode"
+            },
+            {
+                "key": "fan",
+                "value": "Fan mode"
             }
         ]
     }
@@ -129,12 +125,12 @@ A list can be used to display and select a number of options available for a cap
 ```
 
 ### textField
-A `textField` is used for text input and display. The view will have an `Edit` button for the user to input text which will popup an input screen with a field for text, Cancel, and OK buttons.
+A `textField` is used for text input and display. The view will have an `Edit` button for the user to input text which will popup an input screen with a field for text, Cancel, and OK buttons. A range can be specified for minimum/maximum length of the input.
 
 ```json
 "textField": {
-    "command": "lightColor",
-    "state": "lightColor"
+    "command": "sendNotification",
+    "range": [0, 30]
 }   
 ```
 
@@ -143,38 +139,33 @@ If an integer value is used for input, consider using the `numberField` instead 
 ```json
 "numberField": {
     "command": "setTemperature",
-    "state": {
-        "label": "{{temperature.value}}",
-        "unit": "{{temperature.unit}}"
-    },
+    "value": "temperature.value",
+    "unit": "temperature.unit",
     "range": [0, 100]
 }
 ```
 
 ### stepper
-A `stepper` display type is useful for incremental input changes.  Instead of having the user input a temperature, the user can increase/decrease the value with a +/- icon.
+A `stepper` display type is useful for incremental input changes. Instead of having the user input a temperature, the user can increase/decrease the value with a +/- icon.
 
 ```json
 "stepper": {
-    "state": {
-        "label": "{{temperature.value}}",
-        "unit": "{{temperature.unit}}"
-	},
-    "command": "setTemperature",
+    "value": "temperature.value",
     "step": 1,
-    "range": [0, 100]
+    "range": [0, 100],
+    "command": {
+        "name": "setTemperature"
+    }
 }
 ```
 
-### status
-A capability with a `status` display type does not have an option to control the device with a command.  This is information only communicated to the user of the SmartThings app about the capability's state.
+### state
+A capability with a `state` display type does not have an option to control the device with a command.  This is information only communicated to the user of the SmartThings app about the capability's state.
 
 ```json
-"status": {
-    "state": {
-        "label": "{{fineDustLevel.value}}",
-        "unit": "{{fineDustLevel.unit}}"
-    }
+"state": {
+    "label": "PM10: {{fineDustLevel.value}}",
+    "unit": "fineDustLevel.unit"
 }
 ```
 
