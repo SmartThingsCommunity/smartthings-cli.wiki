@@ -18,7 +18,10 @@ You can use the State attribute to show the current status of the capability on 
 "Alternatives" in the state model mean that we can replace an attribute value with a specific string when the value is equal to a test value. In the example below, instead of listing the `play` and `pause` values, the alternative provides something that makes more sense with the label in the state.
 
 ### Actions
-Dashboard actions have a display type and allow the user to initiate an action on a device from the dashboard.  Allowed display types are the following: `"pushButton"`, `"toggleSwitch"`, `"switch"`, `"standbyPowerSwitch"`, `"playPause"`, and `"playStop"`. Display types are explained in more detail at: TODO - insert link to the display types in displayTypes.md
+Dashboard actions have a display type and allow the user to initiate an action on a device from the dashboard.  Allowed display types are the following: `"pushButton"`, `"toggleSwitch"`, `"switch"`, `"standbyPowerSwitch"`, `"playPause"`, and `"playStop"`. Display types are explained in more detail at: [Presentation Types](https://github.com/SmartThingsCommunity/smartthings-cli/wiki/Presentation-Display-Types)
+
+And API Reference can be found here
+[Presentation API](https://smartthings.developer.samsung.com/docs/api-ref/st-api.html#tag/presentation)
 
 ### Dashboard Example
 Here is an example of a dashboard that could describe a music player. 
